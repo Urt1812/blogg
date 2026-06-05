@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surviving Delhi as a Student — Chakh लो Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --ink: #1C1C1C;
+    --accent: #D64F2D;
+    --muted: #7A7060;
+    --highlight: #FFF0B3;
+    --card: #FFFFFF;
+    --border: #E8E0D5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Lora', Georgia, serif;
+    line-height: 1.85;
+    font-size: 18px;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 800px;
+    margin: 80px auto 60px;
+    padding: 0 30px;
+  }
+
+  .category-pill {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  h1 span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-size: 20px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    padding-bottom: 36px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .author-dot {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  /* ── ARTICLE BODY ── */
+  .article {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 30px 100px;
+  }
+
+  .article p {
+    margin-bottom: 28px;
+    color: #2C2C2C;
+  }
+
+  .article h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 56px 0 20px;
+    color: var(--ink);
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .article h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .highlight-box {
+    background: var(--highlight);
+    border-left: 4px solid var(--accent);
+    padding: 20px 28px;
+    margin: 36px 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    font-size: 19px;
+    color: #3A3020;
+  }
+
+  .emoji-list {
+    list-style: none;
+    margin: 20px 0 28px;
+    padding: 0;
+  }
+
+  .emoji-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    gap: 14px;
+    font-size: 17px;
+    color: #2C2C2C;
+  }
+
+  .emoji-list li:last-child { border-bottom: none; }
+
+  .emoji-list .e { font-size: 22px; flex-shrink: 0; }
+
+  .divider {
+    text-align: center;
+    margin: 48px 0;
+    color: var(--accent);
+    font-size: 24px;
+    letter-spacing: 10px;
+  }
+
+  /* ── ENDING CARD ── */
+  .end-card {
+    background: var(--ink);
+    color: white;
+    border-radius: 16px;
+    padding: 40px 48px;
+    margin-top: 60px;
+    text-align: center;
+  }
+
+  .end-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+
+  .end-card p {
+    color: #AAAAAA;
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+
+  .end-card .tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--accent);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+  }
+
+  /* ── AUTHOR BIO ── */
+  .author-bio {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 48px;
+  }
+
+  .author-bio .avatar {
+    width: 56px;
+    height: 56px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .author-bio h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .author-bio p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .hero, .article { padding-left: 20px; padding-right: 20px; }
+    .end-card { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Student Life · Delhi Diaries · By Utkrist Raj Thakur</div>
+
+<nav>
+  <a class="nav-logo" href="#">Utkrist's Blog</a>
+  <span class="nav-tag">Delhi Diaries</span>
+</nav>
+
+<div class="hero">
+  <span class="category-pill">Student Life</span>
+  <h1>Delhi Didn't Come with a <span>Manual.</span> So I Wrote One.</h1>
+  <p class="subtitle">An honest, slightly chaotic guide to surviving school life in the capital — from someone still figuring it out.</p>
+  <div class="meta">
+    <div class="author-dot">U</div>
+    <div>
+      <strong>Utkrist Raj Thakur</strong><br>
+      Class XI, Gyan Bharati School · June 2025 · 5 min read
+    </div>
+  </div>
+</div>
+
+<div class="article">
+
+  <p>Okay, let me be real with you. Nobody tells you that moving through school in Delhi is basically a sport. And not one of those fun sports — more like a marathon, in summer, uphill, while someone plays loud music from their phone without earphones on the Metro.</p>
+
+  <p>I'm in Class XI right now. And if you're also a student in this city, you already know what I'm talking about. If you're not — welcome, let me give you the full picture.</p>
+
+  <div class="highlight-box">
+    "Delhi teaches you two things very fast: how to survive the heat, and how to survive the crowd. Everything else is extra."
+  </div>
+
+  <h2>The Morning Struggle is Universal</h2>
+
+  <p>It doesn't matter if you live in South Delhi or way out in some area Google Maps hasn't fully discovered yet — getting to school in this city is an experience. The auto wala who said "haan bhaiya, 5 minute mein aata hoon" and then appeared 25 minutes later? That's not bad luck. That's just Delhi.</p>
+
+  <p>And the Metro? Bro, the Delhi Metro is genuinely one of the greatest things humans have ever built. Clean, fast, AC — beautiful. But during school hours? You are one of five hundred people trying to fit into a space meant for maybe thirty. You learn to breathe differently.</p>
+
+  <h2>School Itself Hits Different Here</h2>
+
+  <p>Delhi schools — especially the bigger ones — have this energy that's hard to explain. Everyone's doing something. Someone's preparing for JEE, someone else just started a startup at 16, another person is a national-level athlete. And you're sitting there wondering if eating Maggi at 11pm counts as a skill.</p>
+
+  <p>It does, by the way. Survival is a skill.</p>
+
+  <ul class="emoji-list">
+    <li><span class="e">📚</span> The student who has already read the entire syllabus in July</li>
+    <li><span class="e">😴</span> The one sleeping in every class but somehow scores 90%</li>
+    <li><span class="e">🎧</span> The person with earphones in 24/7 — probably not listening to music, just avoiding conversation</li>
+    <li><span class="e">🤳</span> The one who reels everything, including the teacher's explanation</li>
+    <li><span class="e">😅</span> You, reading this instead of studying</li>
+  </ul>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <h2>The Food Situation (Very Important)</h2>
+
+  <p>Let's talk about the real backbone of student life in Delhi — the food. The school canteen, the corner shop with samosas that are somehow always fresh, the Maggi stall that shows up near tuition centres like it was placed there by God specifically for students.</p>
+
+  <p>There's something about eating a ₹10 samosa outside your school gate after a long day that just hits different. It doesn't matter how fancy your lunch box was — that samosa wins every time.</p>
+
+  <p>And if you're from a Bihari family like me, you also know the feeling of opening your tiffin and your friend going "bhai yeh kya hai?" and then eating half of it before you can explain. Litti Chokha, Thekua, Nimki — real food, bro. Delhi doesn't know what it's missing.</p>
+
+  <h2>The Pressure is Real — But So Are You</h2>
+
+  <p>Class XI hits like a wall nobody warned you about. Suddenly people are talking about career options, entrance exams, board percentages. Your relatives have opinions. Your school has targets. Even your phone is showing you ads for coaching centres.</p>
+
+  <p>But here's something I actually believe — the students who do well in this city aren't always the ones who study the most. They're the ones who figured out what they're actually good at and just went all in on it. Some people code. Some people play chess. Some people edit videos or build websites or write blogs.</p>
+
+  <div class="highlight-box">
+    The trick isn't to do everything. The trick is to find your thing and make it undeniable.
+  </div>
+
+  <h2>Things Nobody Tells You (But Should)</h2>
+
+  <ul class="emoji-list">
+    <li><span class="e">☕</span> <span>The chai from the small stall near school is better than any café. Accept it.</span></li>
+    <li><span class="e">🌙</span> <span>Studying at night feels productive but sleeping on time actually works better. (I'm still working on this one.)</span></li>
+    <li><span class="e">📱</span> <span>Your phone will distract you. Put it in another room. No, seriously.</span></li>
+    <li><span class="e">🤝</span> <span>Your classmates are not your competition — half of them will be your contacts, collaborators, or friends in 10 years.</span></li>
+    <li><span class="e">🏙️</span> <span>Delhi is loud, hot, and overwhelming. It's also endlessly interesting. Give it a chance.</span></li>
+  </ul>
+
+  <h2>Final Thought</h2>
+
+  <p>Delhi student life is messy, fast, funny, and sometimes exhausting. But it shapes you in a way that nothing else does. You learn to navigate chaos. You learn to find your people. You learn that the samosa is always worth it.</p>
+
+  <p>If you're in the middle of it right now — Class 11, board year, whatever — just know you're not alone. Everyone around you is also figuring it out, they're just better at pretending they have it together.</p>
+
+  <p>Stay curious. Build things. Eat good food. And if someone offers you Litti Chokha, always say yes.</p>
+
+  <div class="end-card">
+    <h3>Thanks for reading 🙏</h3>
+    <p>If this felt like a conversation with a friend, that was the whole point. Drop a comment, share it with a fellow Delhi student, or just nod and close the tab.</p>
+    <span class="tag">Written by Utkrist Raj Thakur</span>
+  </div>
+
+  <div class="author-bio">
+    <div class="avatar">U</div>
+    <div>
+      <h4>Utkrist Raj Thakur</h4>
+      <p>Class XI student at Gyan Bharati School, Delhi. Web developer, video editor, content writer, and occasional samosa critic. Writing about life, tech, and everything in between.</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
